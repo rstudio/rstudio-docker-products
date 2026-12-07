@@ -7,7 +7,7 @@ name: Clean Registries
 jobs:
   cleanup:
     env:
-      DOCKER_HUB_USERNAME: ${{ secrets.DOCKER_HUB_USERNAME }}
+      DOCKER_HUB_USERNAME: ${{ vars.DOCKER_HUB_USERNAME }}
       DOCKER_HUB_PASSWORD: ${{ secrets.DOCKER_HUB_ACCESS_TOKEN }}
       DRY_RUN: 1
     runs-on: ubuntu-latest
