@@ -73,7 +73,7 @@ jobs:
           target: ${{ env.target }}
           push-image: ${{ github.ref == 'refs/heads/main' || github.event_name == 'schedule' }}
           ghcr-token: ${{ secrets.GITHUB_TOKEN }}
-          dockerhub-username: ${{ secrets.DOCKER_HUB_USERNAME }}
+          dockerhub-username: ${{ vars.DOCKER_HUB_USERNAME }}
           dockerhub-token: ${{ secrets.DOCKER_HUB_ACCESS_TOKEN }}
           gcp-json: '${{ secrets.GCP_ARTIFACT_REGISTRY_JSON }}'
 
@@ -113,7 +113,7 @@ jobs:
           target: ${{ env.target }}
           push-image: ${{ github.ref == 'refs/heads/main' || github.event_name == 'schedule' }}
           ghcr-token: ${{ secrets.GITHUB_TOKEN }}
-          dockerhub-username: ${{ secrets.DOCKER_HUB_USERNAME }}
+          dockerhub-username: ${{ vars.DOCKER_HUB_USERNAME }}
           dockerhub-token: ${{ secrets.DOCKER_HUB_ACCESS_TOKEN }}
           gcp-json: '${{ secrets.GCP_ARTIFACT_REGISTRY_JSON }}'
 
@@ -153,7 +153,7 @@ jobs:
           target: ${{ env.target }}
           push-image: ${{ github.ref == 'refs/heads/main' || github.event_name == 'schedule' }}
           ghcr-token: ${{ secrets.GITHUB_TOKEN }}
-          dockerhub-username: ${{ secrets.DOCKER_HUB_USERNAME }}
+          dockerhub-username: ${{ vars.DOCKER_HUB_USERNAME }}
           dockerhub-token: ${{ secrets.DOCKER_HUB_ACCESS_TOKEN }}
           gcp-json: '${{ secrets.GCP_ARTIFACT_REGISTRY_JSON }}'
 
@@ -193,7 +193,7 @@ jobs:
           target: ${{ env.target }}
           push-image: ${{ github.ref == 'refs/heads/main' || github.event_name == 'schedule' }}
           ghcr-token: ${{ secrets.GITHUB_TOKEN }}
-          dockerhub-username: ${{ secrets.DOCKER_HUB_USERNAME }}
+          dockerhub-username: ${{ vars.DOCKER_HUB_USERNAME }}
           dockerhub-token: ${{ secrets.DOCKER_HUB_ACCESS_TOKEN }}
           gcp-json: '${{ secrets.GCP_ARTIFACT_REGISTRY_JSON }}'
 
@@ -233,7 +233,7 @@ jobs:
           target: ${{ env.target }}
           push-image: ${{ github.ref == 'refs/heads/main' || github.event_name == 'schedule' }}
           ghcr-token: ${{ secrets.GITHUB_TOKEN }}
-          dockerhub-username: ${{ secrets.DOCKER_HUB_USERNAME }}
+          dockerhub-username: ${{ vars.DOCKER_HUB_USERNAME }}
           dockerhub-token: ${{ secrets.DOCKER_HUB_ACCESS_TOKEN }}
           gcp-json: '${{ secrets.GCP_ARTIFACT_REGISTRY_JSON }}'
 
@@ -273,7 +273,7 @@ jobs:
           target: ${{ env.target }}
           push-image: ${{ github.ref == 'refs/heads/main' || github.event_name == 'schedule' }}
           ghcr-token: ${{ secrets.GITHUB_TOKEN }}
-          dockerhub-username: ${{ secrets.DOCKER_HUB_USERNAME }}
+          dockerhub-username: ${{ vars.DOCKER_HUB_USERNAME }}
           dockerhub-token: ${{ secrets.DOCKER_HUB_ACCESS_TOKEN }}
           gcp-json: '${{ secrets.GCP_ARTIFACT_REGISTRY_JSON }}'
 
@@ -313,7 +313,7 @@ jobs:
           target: ${{ env.target }}
           push-image: ${{ github.ref == 'refs/heads/main' || github.event_name == 'schedule' }}
           ghcr-token: ${{ secrets.GITHUB_TOKEN }}
-          dockerhub-username: ${{ secrets.DOCKER_HUB_USERNAME }}
+          dockerhub-username: ${{ vars.DOCKER_HUB_USERNAME }}
           dockerhub-token: ${{ secrets.DOCKER_HUB_ACCESS_TOKEN }}
           gcp-json: '${{ secrets.GCP_ARTIFACT_REGISTRY_JSON }}'
 
@@ -353,7 +353,7 @@ jobs:
           target: ${{ env.target }}
           push-image: ${{ github.ref == 'refs/heads/main' || github.event_name == 'schedule' }}
           ghcr-token: ${{ secrets.GITHUB_TOKEN }}
-          dockerhub-username: ${{ secrets.DOCKER_HUB_USERNAME }}
+          dockerhub-username: ${{ vars.DOCKER_HUB_USERNAME }}
           dockerhub-token: ${{ secrets.DOCKER_HUB_ACCESS_TOKEN }}
           gcp-json: '${{ secrets.GCP_ARTIFACT_REGISTRY_JSON }}'
           soci-index: true
@@ -394,7 +394,7 @@ jobs:
           target: ${{ env.target }}
           push-image: ${{ github.ref == 'refs/heads/main' || github.event_name == 'schedule' }}
           ghcr-token: ${{ secrets.GITHUB_TOKEN }}
-          dockerhub-username: ${{ secrets.DOCKER_HUB_USERNAME }}
+          dockerhub-username: ${{ vars.DOCKER_HUB_USERNAME }}
           dockerhub-token: ${{ secrets.DOCKER_HUB_ACCESS_TOKEN }}
           gcp-json: '${{ secrets.GCP_ARTIFACT_REGISTRY_JSON }}'
 
@@ -434,7 +434,7 @@ jobs:
           target: ${{ env.target }}
           push-image: ${{ github.ref == 'refs/heads/main' || github.event_name == 'schedule' }}
           ghcr-token: ${{ secrets.GITHUB_TOKEN }}
-          dockerhub-username: ${{ secrets.DOCKER_HUB_USERNAME }}
+          dockerhub-username: ${{ vars.DOCKER_HUB_USERNAME }}
           dockerhub-token: ${{ secrets.DOCKER_HUB_ACCESS_TOKEN }}
           gcp-json: '${{ secrets.GCP_ARTIFACT_REGISTRY_JSON }}'
 
