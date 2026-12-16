@@ -21,7 +21,7 @@ usage() {
 }
 
 # Set defaults
-APT_ARGS="-o DPkg::Lock::Timeout=60 -y -qq --no-install-recommends"
+APT_ARGS=(-o DPkg::Lock::Timeout=60 -y -qq --no-install-recommends)
 CLEAN=0
 UPDATE=0
 
@@ -81,42 +81,44 @@ done
 # Clean apt cache
 if [ "$CLEAN" -eq 1 ]; then
     echo "$d Cleaning apt cache $d"
-    # shellcheck disable=SC2086
-    apt-get clean $APT_ARGS
+    apt-get clean "${APT_ARGS[@]}"
     rm -rf /var/lib/apt/lists/*
 fi
 
-# Update apt cache
-if [ "$UPDATE" -eq 1 ]; then
-    echo "$d Updating apt cache $d"
-    # Retry to ride out Ubuntu mirror backends serving out-of-sync indexes
-    # ("File has unexpected size ... Mirror sync in progress?").
-    max_attempts=5
-    for attempt in $(seq 1 $max_attempts); do
-        # shellcheck disable=SC2086
-        apt-get update --fix-missing $APT_ARGS && break
-        if [ "$attempt" -eq "$max_attempts" ]; then
-            echo "$d apt-get update failed after $max_attempts attempts $d"
-            exit 1
+retry_apt_update() {
+    local attempt
+    for attempt in {1..5}; do
+        echo "$d Updating apt cache $d"
+        if apt-get update --error-on=any "${APT_ARGS[@]}" && { [ "$#" -eq 0 ] || "$@"; }; then
+            return 0
         fi
-        echo "$d apt-get update failed (attempt $attempt/$max_attempts), retrying in $((attempt * 15))s $d"
-        sleep $((attempt * 15))
+        if [ "$attempt" -lt 5 ]; then
+            echo "$d apt-get failed (attempt $attempt/5), retrying in $((attempt * 15))s $d" >&2
+            sleep $((attempt * 15))
+        fi
     done
+    echo "$d apt-get failed after 5 attempts $d" >&2
+    return 1
+}
+
+if [ "$UPDATE" -eq 1 ] && [ "$1" != install ]; then
+    retry_apt_update
 fi
 
 case "$1" in
     install)
         shift
         echo "$d$d Installing apt packages $d$d"
-        # shellcheck disable=SC2086
-        apt-get install $APT_ARGS "$@"
+        if [ "$UPDATE" -eq 1 ]; then
+            retry_apt_update apt-get install "${APT_ARGS[@]}" "$@"
+        else
+            apt-get install "${APT_ARGS[@]}" "$@"
+        fi
         ;;
     upgrade)
         echo "$d$d Upgrading apt packages $d$d"
-        # shellcheck disable=SC2086
-        apt-get upgrade $APT_ARGS
-        # shellcheck disable=SC2086
-        apt-get dist-upgrade $APT_ARGS
+        apt-get upgrade "${APT_ARGS[@]}"
+        apt-get dist-upgrade "${APT_ARGS[@]}"
         ;;
     *)
         # Allow clean, update to be used as commands
