@@ -89,8 +89,19 @@ fi
 # Update apt cache
 if [ "$UPDATE" -eq 1 ]; then
     echo "$d Updating apt cache $d"
-    # shellcheck disable=SC2086
-    apt-get update --fix-missing $APT_ARGS
+    # Retry to ride out Ubuntu mirror backends serving out-of-sync indexes
+    # ("File has unexpected size ... Mirror sync in progress?").
+    max_attempts=5
+    for attempt in $(seq 1 $max_attempts); do
+        # shellcheck disable=SC2086
+        apt-get update --fix-missing $APT_ARGS && break
+        if [ "$attempt" -eq "$max_attempts" ]; then
+            echo "$d apt-get update failed after $max_attempts attempts $d"
+            exit 1
+        fi
+        echo "$d apt-get update failed (attempt $attempt/$max_attempts), retrying in $((attempt * 15))s $d"
+        sleep $((attempt * 15))
+    done
 fi
 
 case "$1" in

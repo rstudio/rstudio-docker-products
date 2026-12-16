@@ -92,6 +92,22 @@ APT_FILE="/etc/apt/sources.list.d/cran-rstudio.list"
 UBUNTU_CODENAME=$(lsb_release -cs)
 UBUNTU_VERSION=$(lsb_release -rs)
 
+# Retry to ride out Ubuntu mirror backends serving out-of-sync indexes
+# ("File has unexpected size ... Mirror sync in progress?").
+apt_update() {
+    local max_attempts=5
+    for attempt in $(seq 1 $max_attempts); do
+        # shellcheck disable=SC2086
+        apt-get update $APT_ARGS && return 0
+        if [ "$attempt" -eq "$max_attempts" ]; then
+            echo "$d apt-get update failed after $max_attempts attempts $d"
+            return 1
+        fi
+        echo "$d apt-get update failed (attempt $attempt/$max_attempts), retrying in $((attempt * 15))s $d"
+        sleep $((attempt * 15))
+    done
+}
+
 add_cran_apt_source() {
     # Ensure we have gnupg2 & dirmngr installed
     # shellcheck disable=SC2086
@@ -107,14 +123,12 @@ add_cran_apt_source() {
     echo "deb [signed-by=${APT_KEY_FILE}] https://cran.rstudio.com/bin/linux/ubuntu ${UBUNTU_CODENAME}-cran40/" >> $APT_FILE
     echo "deb-src [signed-by=${APT_KEY_FILE}] https://cran.rstudio.com/bin/linux/ubuntu ${UBUNTU_CODENAME}-cran40/" >> $APT_FILE
 
-    # shellcheck disable=SC2086
-    apt-get update $APT_ARGS
+    apt_update
 }
 
 remove_cran_apt_source() {
     rm -f $APT_FILE $APT_KEY_FILE
-    # shellcheck disable=SC2086
-    apt-get update $APT_ARGS
+    apt_update
 }
 
 install_r() {
