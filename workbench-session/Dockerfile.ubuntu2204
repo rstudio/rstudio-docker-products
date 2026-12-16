@@ -13,8 +13,7 @@ ARG TARGETARCH
 ENV WORKBENCH_JUPYTER_PATH=/usr/local/bin/jupyter
 
 SHELL ["/bin/bash", "-euo", "pipefail", "-c"]
-RUN apt-get update \
-    && apt-get install --no-install-recommends -y \
+RUN "${SCRIPTS_DIR}/apt.sh" --update install \
       krb5-user \
       libcurl4-gnutls-dev \
       libuser \

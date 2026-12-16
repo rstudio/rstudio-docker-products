@@ -40,8 +40,7 @@ RUN groupadd --system --gid 999 rstudio-server \
         --shell /usr/sbin/nologin \
         rstudio-server
 
-RUN apt-get update \
-    && apt-get install --no-install-recommends -y \
+RUN "${SCRIPTS_DIR}/apt.sh" --update install \
       gdb \
       krb5-user \
       libcap2 \
