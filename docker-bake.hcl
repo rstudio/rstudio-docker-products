@@ -8,7 +8,7 @@ variable PACKAGE_MANAGER_VERSION {
 }
 
 variable WORKBENCH_VERSION {
-    default = "2026.11.1+204.pro2"
+    default = "2026.12.0+298.pro14"
 }
 
 variable DRIVERS_VERSION {
